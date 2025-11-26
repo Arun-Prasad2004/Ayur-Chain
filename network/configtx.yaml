@@ -1,0 +1,274 @@
+---
+################################################################################
+#
+#   AyurChain Network Configuration
+#   Defines the five organizations and channel profile
+#
+################################################################################
+
+Organizations:
+    - &OrdererOrg
+        Name: OrdererOrg
+        ID: OrdererMSP
+        MSPDir: organizations/ordererOrganizations/ayurchain.com/msp
+        Policies:
+            Readers:
+                Type: Signature
+                Rule: "OR('OrdererMSP.member')"
+            Writers:
+                Type: Signature
+                Rule: "OR('OrdererMSP.member')"
+            Admins:
+                Type: Signature
+                Rule: "OR('OrdererMSP.admin')"
+        OrdererEndpoints:
+            - orderer.ayurchain.com:7050
+
+    - &RegulatorOrg
+        Name: RegulatorOrgMSP
+        ID: RegulatorOrgMSP
+        MSPDir: organizations/peerOrganizations/regulator.ayurchain.com/msp
+        Policies:
+            Readers:
+                Type: Signature
+                Rule: "OR('RegulatorOrgMSP.admin', 'RegulatorOrgMSP.peer', 'RegulatorOrgMSP.client')"
+            Writers:
+                Type: Signature
+                Rule: "OR('RegulatorOrgMSP.admin', 'RegulatorOrgMSP.client')"
+            Admins:
+                Type: Signature
+                Rule: "OR('RegulatorOrgMSP.admin')"
+            Endorsement:
+                Type: Signature
+                Rule: "OR('RegulatorOrgMSP.peer')"
+        AnchorPeers:
+            - Host: peer0.regulator.ayurchain.com
+              Port: 7051
+
+    - &CollectorOrg
+        Name: CollectorOrgMSP
+        ID: CollectorOrgMSP
+        MSPDir: organizations/peerOrganizations/collector.ayurchain.com/msp
+        Policies:
+            Readers:
+                Type: Signature
+                Rule: "OR('CollectorOrgMSP.admin', 'CollectorOrgMSP.peer', 'CollectorOrgMSP.client')"
+            Writers:
+                Type: Signature
+                Rule: "OR('CollectorOrgMSP.admin', 'CollectorOrgMSP.client')"
+            Admins:
+                Type: Signature
+                Rule: "OR('CollectorOrgMSP.admin')"
+            Endorsement:
+                Type: Signature
+                Rule: "OR('CollectorOrgMSP.peer')"
+        AnchorPeers:
+            - Host: peer0.collector.ayurchain.com
+              Port: 8051
+
+    - &ProcessorOrg
+        Name: ProcessorOrgMSP
+        ID: ProcessorOrgMSP
+        MSPDir: organizations/peerOrganizations/processor.ayurchain.com/msp
+        Policies:
+            Readers:
+                Type: Signature
+                Rule: "OR('ProcessorOrgMSP.admin', 'ProcessorOrgMSP.peer', 'ProcessorOrgMSP.client')"
+            Writers:
+                Type: Signature
+                Rule: "OR('ProcessorOrgMSP.admin', 'ProcessorOrgMSP.client')"
+            Admins:
+                Type: Signature
+                Rule: "OR('ProcessorOrgMSP.admin')"
+            Endorsement:
+                Type: Signature
+                Rule: "OR('ProcessorOrgMSP.peer')"
+        AnchorPeers:
+            - Host: peer0.processor.ayurchain.com
+              Port: 9051
+
+    - &TestingLabOrg
+        Name: TestingLabOrgMSP
+        ID: TestingLabOrgMSP
+        MSPDir: organizations/peerOrganizations/testinglab.ayurchain.com/msp
+        Policies:
+            Readers:
+                Type: Signature
+                Rule: "OR('TestingLabOrgMSP.admin', 'TestingLabOrgMSP.peer', 'TestingLabOrgMSP.client')"
+            Writers:
+                Type: Signature
+                Rule: "OR('TestingLabOrgMSP.admin', 'TestingLabOrgMSP.client')"
+            Admins:
+                Type: Signature
+                Rule: "OR('TestingLabOrgMSP.admin')"
+            Endorsement:
+                Type: Signature
+                Rule: "OR('TestingLabOrgMSP.peer')"
+        AnchorPeers:
+            - Host: peer0.testinglab.ayurchain.com
+              Port: 10051
+
+    - &ManufacturerOrg
+        Name: ManufacturerOrgMSP
+        ID: ManufacturerOrgMSP
+        MSPDir: organizations/peerOrganizations/manufacturer.ayurchain.com/msp
+        Policies:
+            Readers:
+                Type: Signature
+                Rule: "OR('ManufacturerOrgMSP.admin', 'ManufacturerOrgMSP.peer', 'ManufacturerOrgMSP.client')"
+            Writers:
+                Type: Signature
+                Rule: "OR('ManufacturerOrgMSP.admin', 'ManufacturerOrgMSP.client')"
+            Admins:
+                Type: Signature
+                Rule: "OR('ManufacturerOrgMSP.admin')"
+            Endorsement:
+                Type: Signature
+                Rule: "OR('ManufacturerOrgMSP.peer')"
+        AnchorPeers:
+            - Host: peer0.manufacturer.ayurchain.com
+              Port: 11051
+
+################################################################################
+#
+#   CAPABILITIES
+#
+################################################################################
+Capabilities:
+    Channel: &ChannelCapabilities
+        V2_0: true
+    Orderer: &OrdererCapabilities
+        V2_0: true
+    Application: &ApplicationCapabilities
+        V2_5: true
+
+################################################################################
+#
+#   APPLICATION
+#
+################################################################################
+Application: &ApplicationDefaults
+    Organizations:
+    Policies:
+        Readers:
+            Type: ImplicitMeta
+            Rule: "ANY Readers"
+        Writers:
+            Type: ImplicitMeta
+            Rule: "ANY Writers"
+        Admins:
+            Type: ImplicitMeta
+            Rule: "MAJORITY Admins"
+        LifecycleEndorsement:
+            Type: ImplicitMeta
+            Rule: "MAJORITY Endorsement"
+        Endorsement:
+            Type: ImplicitMeta
+            Rule: "MAJORITY Endorsement"
+    Capabilities:
+        <<: *ApplicationCapabilities
+
+################################################################################
+#
+#   ORDERER
+#
+################################################################################
+Orderer: &OrdererDefaults
+    OrdererType: etcdraft
+    Addresses:
+        - orderer.ayurchain.com:7050
+    EtcdRaft:
+        Consenters:
+        - Host: orderer.ayurchain.com
+          Port: 7050
+          ClientTLSCert: organizations/ordererOrganizations/ayurchain.com/orderers/orderer.ayurchain.com/tls/server.crt
+          ServerTLSCert: organizations/ordererOrganizations/ayurchain.com/orderers/orderer.ayurchain.com/tls/server.crt
+    BatchTimeout: 2s
+    BatchSize:
+        MaxMessageCount: 10
+        AbsoluteMaxBytes: 99 MB
+        PreferredMaxBytes: 512 KB
+    Organizations:
+    Policies:
+        Readers:
+            Type: ImplicitMeta
+            Rule: "ANY Readers"
+        Writers:
+            Type: ImplicitMeta
+            Rule: "ANY Writers"
+        Admins:
+            Type: ImplicitMeta
+            Rule: "MAJORITY Admins"
+        BlockValidation:
+            Type: ImplicitMeta
+            Rule: "ANY Writers"
+    Capabilities:
+        <<: *OrdererCapabilities
+
+################################################################################
+#
+#   CHANNEL
+#
+################################################################################
+Channel: &ChannelDefaults
+    Policies:
+        Readers:
+            Type: ImplicitMeta
+            Rule: "ANY Readers"
+        Writers:
+            Type: ImplicitMeta
+            Rule: "ANY Writers"
+        Admins:
+            Type: ImplicitMeta
+            Rule: "MAJORITY Admins"
+    Capabilities:
+        <<: *ChannelCapabilities
+
+################################################################################
+#
+#   PROFILES
+#
+################################################################################
+Profiles:
+    AyurChainOrdererGenesis:
+        <<: *ChannelDefaults
+        Orderer:
+            <<: *OrdererDefaults
+            Organizations:
+                - *OrdererOrg
+            Capabilities: *OrdererCapabilities
+        Application:
+            <<: *ApplicationDefaults
+            Organizations:
+                - *RegulatorOrg
+                - *CollectorOrg
+                - *ProcessorOrg
+                - *TestingLabOrg
+                - *ManufacturerOrg
+            Capabilities: *ApplicationCapabilities
+        Consortiums:
+            AyurChainConsortium:
+                Organizations:
+                    - *RegulatorOrg
+                    - *CollectorOrg
+                    - *ProcessorOrg
+                    - *TestingLabOrg
+                    - *ManufacturerOrg
+
+    AyurChainChannel:
+        Consortium: AyurChainConsortium
+        <<: *ChannelDefaults
+        Orderer:
+            <<: *OrdererDefaults
+            Organizations:
+                - *OrdererOrg
+            Capabilities: *OrdererCapabilities
+        Application:
+            <<: *ApplicationDefaults
+            Organizations:
+                - *RegulatorOrg
+                - *CollectorOrg
+                - *ProcessorOrg
+                - *TestingLabOrg
+                - *ManufacturerOrg
+            Capabilities: *ApplicationCapabilities

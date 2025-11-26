@@ -1,0 +1,49 @@
+{
+  "name": "ayurchain-regulator",
+  "version": "1.0.0",
+  "client": {
+    "organization": "Regulator",
+    "connection": {
+      "timeout": {
+        "peer": {
+          "endorser": "300"
+        }
+      }
+    }
+  },
+  "organizations": {
+    "Regulator": {
+      "mspid": "RegulatorMSP",
+      "peers": [
+        "peer0.regulator.ayurchain.com"
+      ],
+      "certificateAuthorities": [
+        "ca.regulator.ayurchain.com"
+      ]
+    }
+  },
+  "peers": {
+    "peer0.regulator.ayurchain.com": {
+      "url": "grpcs://localhost:7051",
+      "tlsCACerts": {
+        "path": "../network/organizations/peerOrganizations/regulator.ayurchain.com/peers/peer0.regulator.ayurchain.com/tls/ca.crt"
+      },
+      "grpcOptions": {
+        "ssl-target-name-override": "peer0.regulator.ayurchain.com",
+        "hostnameOverride": "peer0.regulator.ayurchain.com"
+      }
+    }
+  },
+  "certificateAuthorities": {
+    "ca.regulator.ayurchain.com": {
+      "url": "https://localhost:7154",
+      "caName": "ca-regulator",
+      "tlsCACerts": {
+        "path": "../network/organizations/fabric-ca/regulatorOrg/ca-cert.pem"
+      },
+      "httpOptions": {
+        "verify": false
+      }
+    }
+  }
+}

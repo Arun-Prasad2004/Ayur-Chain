@@ -1,0 +1,43 @@
+# Node modules
+node_modules/
+**/node_modules/
+
+# Wallet files (contains private keys)
+application/wallet-*/
+
+# Build outputs
+chaincode/dist/
+frontend/dist/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment variables
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker volumes data
+network/organizations/fabric-ca/*/msp/
+network/organizations/fabric-ca/*/tls-cert.pem
+network/organizations/fabric-ca/*/ca-cert.pem
+network/organizations/fabric-ca/*/IssuerPublicKey
+network/organizations/fabric-ca/*/IssuerRevocationPublicKey
+network/organizations/fabric-ca/*/fabric-ca-server.db
+
+# Blockchain artifacts
+network/channel-artifacts/*.block
+network/channel-artifacts/*.tx
+
+# Temporary files
+*.tmp
+*.temp
+.cache/

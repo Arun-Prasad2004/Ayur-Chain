@@ -1,0 +1,36 @@
+{
+  "name": "ayurchain-chaincode",
+  "version": "1.0.0",
+  "description": "AyurChain Smart Contract for Ayurvedic Herb Supply Chain",
+  "main": "dist/index.js",
+  "typings": "dist/index.d.ts",
+  "engines": {
+    "node": ">=18",
+    "npm": ">=8"
+  },
+  "scripts": {
+    "build": "tsc",
+    "build:watch": "tsc -w",
+    "prepublishOnly": "npm run build",
+    "start": "fabric-chaincode-node start"
+  },
+  "keywords": [
+    "fabric",
+    "hyperledger",
+    "blockchain",
+    "ayurveda",
+    "supply-chain"
+  ],
+  "author": "AyurChain Team",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "fabric-contract-api": "^2.5.0",
+    "fabric-shim": "^2.5.0",
+    "json-stringify-deterministic": "^1.0.12",
+    "sort-keys-recursive": "^2.1.10"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.0"
+  }
+}
